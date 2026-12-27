@@ -2569,7 +2569,9 @@ nav a.active{color:var(--green);font-weight:bold;border-color:var(--green)}
 .tile .preview{width:36%;height:120px;position:relative}
 .screen{position:relative;font:16px Arial,'Microsoft Yahei',sans-serif;color:#143d33;overflow:hidden;background:#f5f6ef;transform-origin:0 0}
 .screen [data-container]{container-type:size}
-.screen p{margin:0}.screen *{scrollbar-width:thin}
+.screen p{margin:0}
+/* Center each service footer label independently of the wording and the font. */
+.screen .s591>.s592{left:0;top:0;width:100%;height:100%;display:flex;justify-content:center;align-items:center;text-align:center}.screen *{scrollbar-width:thin}
 .hot{position:absolute;z-index:3;border-radius:12px;transition:background .15s}
 .hot:hover,.hints .hot,.hints .native button{background-color:#79bc6d2b;box-shadow:inset 0 0 0 3px #5399539c}
 .hot.pulse{animation:glow 1.4s 2}
@@ -3313,7 +3315,11 @@ function fill(el,k,preview){
   if(k==='M01')d=({M36:fields.joined?'A2':'S04',M09:'M03',M07:'A3'})[d]||d
   if((k==='M02'||k==='M04')&&d==='M07')d='A3'
   if(k==='M04'&&d==='M50'&&y<200)d='M02'
-  if(k==='S04'&&y>700)d=fields.joined?'A2':'A1'
+  if(/^S0[1-4]$/.test(k)&&y===731){
+   const footer=el.querySelector('.s591')
+   if(footer){x=footer.offsetLeft;y=footer.offsetTop;w=footer.offsetWidth;h=footer.offsetHeight}
+   if(k==='S04'){d=fields.joined?'A2':'A1';label='交互 · '+el.querySelector('.s592').textContent}
+  }
   if(k==='M27'&&d==='M17')d='M15'
   const name=label.startsWith('交互 · ')?label.slice(5):(pages[d]||{}).title||({GO_BACK:'返回',CLOSE_OVERLAY:'关闭',edit:'修改问题',NAVIGATE_TO:'返回目录'})[d]||label
   hotspot(el,d,x,y,w,h,name,()=>d==='edit'?el.querySelector('textarea').focus():go(d))
